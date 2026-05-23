@@ -4,7 +4,11 @@ import 'package:bmi_calculator/widget/reuseable_card.dart';
 import 'package:flutter/material.dart';
 
 class ResultPage extends StatelessWidget {
-  const ResultPage({super.key});
+  const ResultPage({super.key, required this.bmiResult, required this.resultText, required this.interpretation});
+
+  final String bmiResult ;
+  final String resultText ;
+  final String interpretation ;
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +32,10 @@ class ResultPage extends StatelessWidget {
               childCard: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.center,
-                children: [Text("Normal", style: resultTextStyle),
-                  Text("18.5", style: bmiTextStyle,),
+                children: [Text(resultText, style: resultTextStyle),
+                  Text(bmiResult, style: bmiTextStyle,),
 
-                  Text("You have a normal body weight. Good job", style: bodyTextStyle,
+                  Text(interpretation, style: bodyTextStyle,
                   textAlign: TextAlign.center,
                   )
                 

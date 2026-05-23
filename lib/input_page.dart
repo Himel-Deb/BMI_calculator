@@ -1,3 +1,4 @@
+import 'package:bmi_calculator/calculator_brain.dart';
 import 'package:bmi_calculator/widget/bottom_button.dart';
 import 'package:bmi_calculator/constants.dart';
 import 'package:bmi_calculator/result_page.dart';
@@ -20,7 +21,7 @@ class _InputPageState extends State<InputPage> {
   Gender? selectedGender;
   int height = 180;
   int weight = 0;
-  int age = 0 ;
+  int age = 0;
 
   // Color maleCardColor = inactiveColor;
   // Color femaleCardColor = inactiveColor;
@@ -220,10 +221,26 @@ class _InputPageState extends State<InputPage> {
             ),
           ),
 
-          BottomButton(buttonText: "CALCULATE", onTap: (){
+          BottomButton(
+            buttonText: "CALCULATE",
+            onTap: () {
+              CalculatorBrain calc = CalculatorBrain(
+                height: height,
+                weight: weight,
+              );
 
-            Navigator.push(context, MaterialPageRoute(builder: (context)=> ResultPage()));
-          })
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ResultPage(
+                  bmiResult: calc.calculateBMI(),
+                  resultText: calc.getResult(), 
+                  interpretation: calc.getInterPretation(),
+
+
+                )),
+              );
+            },
+          ),
         ],
       ),
     );
